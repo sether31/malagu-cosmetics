@@ -90,7 +90,7 @@ const ShadeGuide = () => {
             {undertoneGuideData.map((item) => (
               <div 
                 key={item.title} 
-                className={`p-6 border ${item.borderClass} rounded-lg space-y-2 ${item.bgClass} shadow-sm`}>
+                className={`p-6 border ${item.borderClass} rounded-lg space-y-2 ${item.bgClass}`}>
                 <div className="flex items-center gap-2">
                   <h3 className={`text-base font-medium ${item.textClass}`}>{item.title}</h3>
                 </div>
