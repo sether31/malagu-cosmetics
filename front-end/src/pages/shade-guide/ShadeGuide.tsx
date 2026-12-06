@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "../../components/Button"; 
@@ -26,7 +26,13 @@ const itemVariants = {
 
 const ShadeGuide = () => {
   const [activeModalItem, setActiveModalItem] = useState<GuideItem | null>(null);
-  
+  const [isImgLoaded, setIsImgLoaded] = useState(false);
+
+  // Reset image loading state whenever a new shade modal opens
+  useEffect(() => {
+    setIsImgLoaded(false);
+  }, [activeModalItem]);
+
   return (
     <>
       <motion.div
@@ -143,19 +149,32 @@ const ShadeGuide = () => {
                 </button>
 
                 <div className="pr-6 space-y-2">
-                  <span className="10px] font-semibold tracking-widest uppercase text-gray-700">Shade</span>
+                  <span className="text-[10px] font-semibold tracking-widest uppercase text-gray-700">Shade</span>
                   <h3 className="font-serif text-2xl font-light text-primary">{activeModalItem.title}</h3>
                 </div>
 
-                <div className="overflow-hidden border border-gray-200 rounded-lg">
-                  <img 
-                    src={activeModalItem.img} 
+                {/* img */}
+                <div className="relative w-full h-40 overflow-hidden bg-gray-100 border border-gray-200 rounded-lg">
+                  {!isImgLoaded && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center bg-gray-200 animate-pulse"
+                    ></div>
+                  )}
+
+                  <img
+                    key={activeModalItem.img}
+                    src={activeModalItem.img}
                     alt={activeModalItem.title}
-                    className="object-cover object-center w-full h-40 filter brightness-95"
+                    onLoad={() => setIsImgLoaded(true)}
+                    onError={() => setIsImgLoaded(true)}
+                    className={`object-cover object-center w-full h-40 filter brightness-95 transition-opacity duration-300 ${
+                      isImgLoaded ? "opacity-100" : "opacity-0"
+                    }`}
                   />
                 </div>
 
-                <p className="text-sm font-light leading-relaxed ">
+                <p className="text-sm font-light leading-relaxed">
                   {activeModalItem.description}
                 </p>
               </div>
